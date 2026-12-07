@@ -7,10 +7,10 @@ export interface ClientBrand {
 
 export interface ServiceItem {
   id: string
+  slug: string
   title: string
   description: string
-  deliverables: string[]
-  accentHex: string
+  href: string
 }
 
 export interface PortfolioProject {
@@ -80,51 +80,51 @@ export const CLIENTS: ClientBrand[] = [
 export const SERVICES: ServiceItem[] = [
   {
     id: 'sites-institucionais',
+    slug: 'sites-institucionais',
     title: 'Sites institucionais sob medida',
     description:
-      'Presença digital autoral para empresas, clínicas, academias e escritórios em Bom Jesus da Lapa e região que querem transmitir confiança desde o primeiro clique.',
-    deliverables: [
-      'Layout exclusivo criado do zero para a sua marca',
-      'Experiência rápida e responsiva em qualquer tela',
-      'Integração direta com WhatsApp e Google Maps',
-    ],
-    accentHex: '#FF5A5F',
+      'Presença digital autoral para empresas, clínicas e academias de Bom Jesus da Lapa e região que querem transmitir confiança desde o primeiro clique.',
+    href: '#servicos/sites-institucionais',
   },
   {
     id: 'landing-pages',
+    slug: 'landing-pages',
     title: 'Landing pages de conversão',
     description:
-      'Páginas diretas ao ponto desenhadas para transformar cliques de anúncios no Google e Instagram em conversas reais no seu WhatsApp.',
-    deliverables: [
-      'Estrutura persuasiva focada em ação imediata',
-      'Carregamento leve para reduzir perda de cliques pagos',
-      'Eventos de conversão medidos em cada botão',
-    ],
-    accentHex: '#22C55E',
+      'Páginas rápidas e diretas ao ponto desenhadas para transformar cliques de anúncios no Google e Instagram em contatos reais no WhatsApp.',
+    href: '#servicos/landing-pages',
   },
   {
     id: 'interfaces-saas',
-    title: 'Interfaces para SaaS e produtos digitais',
+    slug: 'interfaces-saas',
+    title: 'Interfaces para SaaS e sistemas',
     description:
       'Páginas de produto e sistemas de interface organizados com componentes reutilizáveis para software, aplicativos e plataformas digitais.',
-    deliverables: [
-      'Design system modular em React e Tailwind',
-      'Fluxos limpos pensados para retenção e clareza',
-      'Código estruturado pronto para evoluir com o time',
-    ],
-    accentHex: '#7C3AED',
+    href: '#servicos/interfaces-saas',
   },
   {
-    id: 'seo-dados',
-    title: 'Performance, SEO local e dados',
+    id: 'miv-digital',
+    slug: 'miv-digital',
+    title: 'Criação de MIV Digital',
     description:
-      'Base técnica afinada para sua empresa aparecer nas pesquisas da região, nas respostas de inteligência artificial e mostrar exatamente o retorno de cada canal.',
-    deliverables: [
-      'Schema estruturado para Bom Jesus da Lapa e cidades vizinhas',
-      'Google Tag Manager, GA4 e Pixel configurados na raiz',
-      'Relatório inicial de indexação e velocidade',
-    ],
-    accentHex: '#FBBF24',
+      'Manual de Identidade Visual para telas com paleta funcional, hierarquia tipográfica e padrões de botões que mantêm sua marca consistente.',
+    href: '#servicos/miv-digital',
+  },
+  {
+    id: 'eventos-tagueamento',
+    slug: 'eventos-tagueamento',
+    title: 'Eventos e tagueamento',
+    description:
+      'Configuração de Google Tag Manager, GA4 e Pixel com eventos nomeados para medir cliques no WhatsApp, envios de formulário e retorno real.',
+    href: '#servicos/eventos-tagueamento',
+  },
+  {
+    id: 'seo-geo-axo',
+    slug: 'seo-geo-axo',
+    title: 'SEO, GEO e AXO local',
+    description:
+      'Estrutura semântica e dados JSON-LD preparados para buscas no Google da região, respostas de IAs e leitura por agentes autônomos.',
+    href: '#servicos/seo-geo-axo',
   },
 ]
 

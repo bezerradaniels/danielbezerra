@@ -126,6 +126,27 @@ body {
   filter: drop-shadow(0 0.04em 0.05em rgba(20, 21, 24, 0.12));
 }
 
+@keyframes stickerFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+.service-sticker-svg {
+  animation: stickerFloat 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(20, 21, 24, 0.12));
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.group:hover .service-sticker-svg {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.08) rotate(3deg);
+}
+
 .section-hero-fade {
   background: linear-gradient(to bottom, #f6f6f8 0%, #f6f6f8 84%, #ffffff 100%);
 }
@@ -234,7 +255,8 @@ dialog.portfolio-dialog {
   .animate-soft-reveal,
   .animate-line-reveal,
   .animate-phone-in,
-  .animate-tablet-in {
+  .animate-tablet-in,
+  .service-sticker-svg {
     animation: none !important;
   }
 
