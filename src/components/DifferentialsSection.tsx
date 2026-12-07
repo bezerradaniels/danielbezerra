@@ -224,11 +224,11 @@ export function DifferentialsSection() {
       className="section-band-cool py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
+        <div className="mx-auto max-w-2xl text-center">
           <h2 id="diferenciais-heading" className="heading-section">
             O que acompanha cada projeto por padrão
           </h2>
-          <p className="body-copy mt-4 max-w-[60ch] text-muted">
+          <p className="body-copy mx-auto mt-4 max-w-[60ch] text-muted">
             Um bom site não termina no visual bonito. Cada entrega nasce com
             identidade consistente, dados confiáveis, arquitetura pronta para
             buscadores modernos e acompanhamento próximo.

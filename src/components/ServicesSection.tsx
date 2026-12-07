@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react'
-import { SERVICES } from '../data/siteContent'
+import { ArrowRight, MessageCircle } from 'lucide-react'
+import { SERVICES, SITE_CONTACT } from '../data/siteContent'
 
 function ServiceSticker({ id, delayMs }: { id: string; delayMs: number }) {
   const style = { animationDelay: `${delayMs}ms` }
@@ -238,6 +238,18 @@ export function ServicesSection() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <a
+            href={SITE_CONTACT.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="body-copy pill-header-shadow inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-3.5 font-semibold text-surface transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            <MessageCircle className="h-4 w-4 text-mint" />
+            <span>Falar no WhatsApp</span>
+          </a>
         </div>
       </div>
     </section>

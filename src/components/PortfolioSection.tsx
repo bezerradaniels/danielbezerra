@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { PORTFOLIO_PROJECTS } from '../data/siteContent'
 
 export function PortfolioSection() {
@@ -9,11 +9,11 @@ export function PortfolioSection() {
       className="bg-surface py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <h2 id="portfolio-heading" className="heading-section max-w-lg">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 id="portfolio-heading" className="heading-section">
             Sites que já estão no ar
           </h2>
-          <p className="body-copy max-w-[40ch] text-muted">
+          <p className="body-copy mx-auto mt-4 max-w-[52ch] text-muted">
             Projetos recentes para negócios de Bom Jesus da Lapa, pensados
             primeiro para o celular. Passe o mouse para percorrer cada página.
           </p>
@@ -54,8 +54,7 @@ export function PortfolioSection() {
               </a>
 
               <div className="mt-5">
-                <p className="ui-sm font-medium text-muted">{project.meta}</p>
-                <h3 className="body-copy mt-2 font-display font-bold text-ink">
+                <h3 className="body-copy font-display font-bold text-ink">
                   {project.name}
                 </h3>
                 <p className="body-copy mt-1.5 text-muted">{project.summary}</p>
@@ -72,6 +71,16 @@ export function PortfolioSection() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <a
+            href="#contato"
+            className="body-copy pill-header-shadow inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-3.5 font-semibold text-surface transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            <span>Quero um site assim</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>
