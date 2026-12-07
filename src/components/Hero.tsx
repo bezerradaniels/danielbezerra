@@ -11,7 +11,7 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column: clear headline, concise value copy, single tactile CTA */}
           <div className="lg:col-span-5">
-            <h1 className="font-display text-[clamp(2.5rem,4.6vw,4rem)] leading-[1.01] font-extrabold tracking-[-0.04em] text-ink">
+            <h1 className="font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-ink">
               Sites sob medida para empresas de Bom Jesus da Lapa e região
             </h1>
 
