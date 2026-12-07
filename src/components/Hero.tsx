@@ -135,36 +135,30 @@ export function Hero() {
 
       {/* Client logos strip anchored inside the 100vh opening screen */}
       <div id="clientes" className="mx-auto w-full max-w-6xl px-5 pt-4 sm:px-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="ui-sm shrink-0 font-medium text-muted">
-            Marcas de Bom Jesus da Lapa e região
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:justify-end sm:gap-x-10">
-            {CLIENTS.map((client) => (
-              <div
-                key={client.name}
-                title={client.name}
-                className="flex items-center justify-center opacity-85 transition-[opacity,transform] duration-200 hover:scale-105 hover:opacity-100"
-              >
-                {client.darkBadge ? (
-                  <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-ink p-1">
-                    <img
-                      src={client.logo}
-                      alt={client.name}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                ) : (
+        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-16">
+          {CLIENTS.map((client) => (
+            <div
+              key={client.name}
+              title={client.name}
+              className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
+            >
+              {client.darkBadge ? (
+                <div className="flex h-[54px] w-[54px] items-center justify-center overflow-hidden rounded-full bg-ink p-1 sm:h-[60px] sm:w-[60px]">
                   <img
                     src={client.logo}
                     alt={client.name}
-                    className="h-8 w-auto max-w-[116px] object-contain sm:h-9"
+                    className="h-full w-full object-contain"
                   />
-                )}
-              </div>
-            ))}
-          </div>
+                </div>
+              ) : (
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  className="h-[46px] w-auto max-w-[164px] object-contain sm:h-[54px]"
+                />
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>
