@@ -221,7 +221,7 @@ export function DifferentialsSection() {
     <section
       id="diferenciais"
       aria-labelledby="diferenciais-heading"
-      className="bg-band-warm py-20 sm:py-26"
+      className="section-band-warm py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">

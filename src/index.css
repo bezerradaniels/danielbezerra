@@ -92,6 +92,30 @@ body {
   box-shadow: var(--shadow-pill-dark);
 }
 
+.section-hero-fade {
+  background: linear-gradient(to bottom, #f6f6f8 0%, #f6f6f8 84%, #ffffff 100%);
+}
+
+.section-band-cool {
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f5f6f9 10%,
+    #f5f6f9 90%,
+    #ffffff 100%
+  );
+}
+
+.section-band-warm {
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f8f6f2 10%,
+    #f8f6f2 90%,
+    #ffffff 100%
+  );
+}
+
 /* Native modal dialog polish */
 dialog.portfolio-dialog::backdrop {
   background-color: rgba(20, 21, 24, 0.56);

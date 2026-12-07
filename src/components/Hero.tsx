@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[100svh] items-center bg-canvas pt-28 pb-16 lg:h-[100dvh] lg:min-h-[680px] lg:max-h-[960px] lg:pt-24 lg:pb-12"
+      className="section-hero-fade relative flex min-h-[100svh] items-center pt-28 pb-16 lg:h-[100dvh] lg:min-h-[680px] lg:max-h-[960px] lg:pt-24 lg:pb-12"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">

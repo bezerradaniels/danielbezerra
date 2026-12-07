@@ -5,7 +5,7 @@ export function ClientsSection() {
     <section
       id="clientes"
       aria-labelledby="clientes-heading"
-      className="border-y border-border bg-surface py-16 sm:py-22"
+      className="bg-surface py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

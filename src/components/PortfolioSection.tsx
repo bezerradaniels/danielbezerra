@@ -41,7 +41,7 @@ export function PortfolioSection() {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="border-y border-border bg-surface py-20 sm:py-26"
+      className="bg-surface py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
