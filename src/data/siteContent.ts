@@ -3,6 +3,7 @@ export interface ClientBrand {
   segment: string
   logo: string
   darkBadge?: boolean
+  sizeClass?: string
 }
 
 export interface ServiceItem {
@@ -57,6 +58,7 @@ export const CLIENTS: ClientBrand[] = [
     name: 'Hazak Fit',
     segment: 'Academia',
     logo: '/images/clients/hazak-fit.png',
+    sizeClass: 'h-[76px] sm:h-[88px] max-w-[210px] -my-3',
   },
   {
     name: 'SIM Serviço Integral de Medicina',

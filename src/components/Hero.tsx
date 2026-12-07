@@ -154,7 +154,9 @@ export function Hero() {
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className="h-[46px] w-auto max-w-[164px] object-contain sm:h-[54px]"
+                  className={`w-auto object-contain ${
+                    client.sizeClass ?? 'h-[46px] max-w-[164px] sm:h-[54px]'
+                  }`}
                 />
               )}
             </div>
