@@ -1,22 +1,3 @@
-export type NicheId = 'academia' | 'clinicas' | 'saas'
-
-export interface NicheShowcase {
-  id: NicheId
-  label: string
-  domain: string
-  accentHex: string
-  softBgHex: string
-  secondaryHex: string
-  codeLines: string[]
-  siteBrand: string
-  navItems: string[]
-  heroHeadline: string
-  heroSubline: string
-  ctaLabel: string
-  cards: { title: string; metric: string; fillHex: string }[]
-  bars: number[]
-}
-
 export interface ClientBrand {
   name: string
   segment: string
@@ -29,8 +10,7 @@ export interface ServiceItem {
   title: string
   description: string
   deliverables: string[]
-  accent: 'brand' | 'mint' | 'violet' | 'sun'
-  featured?: boolean
+  accentHex: string
 }
 
 export interface PortfolioProject {
@@ -64,86 +44,14 @@ export const NAV_LINKS = [
   { label: 'Diferenciais', href: '#diferenciais' },
 ] as const
 
-export const HERO_NICHES: NicheShowcase[] = [
-  {
-    id: 'academia',
-    label: 'Academia',
-    domain: 'academia.bomjesusdalapa.br',
-    accentHex: '#22C55E',
-    softBgHex: '#ECFDF5',
-    secondaryHex: '#2563EB',
-    codeLines: [
-      '<Site niche="academia">',
-      '  <Theme accent="#22C55E" />',
-      '  <Grid cols={3} gap="16px" />',
-      '  <CTA track="lead_whatsapp" />',
-      '</Site>',
-    ],
-    siteBrand: 'Pulse Fit',
-    navItems: ['Modalidades', 'Planos', 'Horários'],
-    heroHeadline: 'Treino forte todo dia no centro da cidade',
-    heroSubline: 'Estrutura completa, planos transparentes e matrícula em 2 minutos.',
-    ctaLabel: 'Agendar aula',
-    cards: [
-      { title: 'Musculação', metric: '05h às 22h', fillHex: '#22C55E' },
-      { title: 'Aulas coletivas', metric: '18 turmas', fillHex: '#2563EB' },
-      { title: 'Avaliação física', metric: 'Inclusa', fillHex: '#FACC15' },
-    ],
-    bars: [58, 76, 92, 84, 96],
-  },
-  {
-    id: 'clinicas',
-    label: 'Clínicas',
-    domain: 'clinica.bomjesusdalapa.br',
-    accentHex: '#2563EB',
-    softBgHex: '#EFF6FF',
-    secondaryHex: '#0EA5E9',
-    codeLines: [
-      '<Site niche="clinica">',
-      '  <Schema type="MedicalClinic" />',
-      '  <Booking via="whatsapp" />',
-      '  <CTA track="schedule_click" />',
-      '</Site>',
-    ],
-    siteBrand: 'Clínica Vida',
-    navItems: ['Especialidades', 'Corpo clínico', 'Contato'],
-    heroHeadline: 'Atendimento médico acolhedor para toda a família',
-    heroSubline: 'Consultas, exames e agendamento rápido sem filas pelo celular.',
-    ctaLabel: 'Marcar consulta',
-    cards: [
-      { title: 'Cardiologia', metric: 'Hoje 14h', fillHex: '#2563EB' },
-      { title: 'Odontologia', metric: 'Hoje 16h', fillHex: '#22C55E' },
-      { title: 'Laboratório', metric: 'Coleta 07h', fillHex: '#8B5CF6' },
-    ],
-    bars: [64, 72, 88, 95, 91],
-  },
-  {
-    id: 'saas',
-    label: 'SaaS',
-    domain: 'app.suaplataforma.com.br',
-    accentHex: '#7C3AED',
-    softBgHex: '#F5F3FF',
-    secondaryHex: '#FACC15',
-    codeLines: [
-      '<ProductPage seo="GEO+AXO">',
-      '  <DesignSystem miv="digital" />',
-      '  <Telemetry ga4 pixel />',
-      '  <CTA track="start_trial" />',
-      '</ProductPage>',
-    ],
-    siteBrand: 'FlowOps',
-    navItems: ['Produto', 'Integrações', 'Preços'],
-    heroHeadline: 'Automatize sua operação e acompanhe tudo ao vivo',
-    heroSubline: 'Painel rápido, métricas confiáveis e onboarding guiado para equipes.',
-    ctaLabel: 'Testar grátis',
-    cards: [
-      { title: 'Conversão', metric: '+38% mês', fillHex: '#7C3AED' },
-      { title: 'Tempo de carga', metric: '0.6s LCP', fillHex: '#22C55E' },
-      { title: 'Uptime', metric: '99.98%', fillHex: '#FACC15' },
-    ],
-    bars: [42, 65, 74, 88, 100],
-  },
-]
+export const HERO_CODE_LINES = [
+  '<Website responsive="desktop, tablet, mobile">',
+  '  <DesignSystem miv="digital" theme="light" />',
+  '  <Grid cols={{ desktop: 12, tablet: 8, mobile: 4 }} />',
+  '  <Tracking gtm ga4 pixel events="whatsapp" />',
+  '  <Discovery seo geo axo city="Bom Jesus da Lapa" />',
+  '</Website>',
+] as const
 
 export const CLIENTS: ClientBrand[] = [
   {
@@ -177,11 +85,10 @@ export const SERVICES: ServiceItem[] = [
       'Presença digital autoral para empresas, clínicas, academias e escritórios em Bom Jesus da Lapa e região que querem transmitir confiança desde o primeiro clique.',
     deliverables: [
       'Layout exclusivo criado do zero para a sua marca',
-      'Experiência rápida no celular e no computador',
+      'Experiência rápida e responsiva em qualquer tela',
       'Integração direta com WhatsApp e Google Maps',
     ],
-    accent: 'brand',
-    featured: true,
+    accentHex: '#FF5A5F',
   },
   {
     id: 'landing-pages',
@@ -193,7 +100,7 @@ export const SERVICES: ServiceItem[] = [
       'Carregamento leve para reduzir perda de cliques pagos',
       'Eventos de conversão medidos em cada botão',
     ],
-    accent: 'mint',
+    accentHex: '#22C55E',
   },
   {
     id: 'interfaces-saas',
@@ -202,10 +109,10 @@ export const SERVICES: ServiceItem[] = [
       'Páginas de produto e sistemas de interface organizados com componentes reutilizáveis para software, aplicativos e plataformas digitais.',
     deliverables: [
       'Design system modular em React e Tailwind',
-      'Demonstrações interativas do produto na tela',
-      'Código limpo pronto para evoluir com o time',
+      'Fluxos limpos pensados para retenção e clareza',
+      'Código estruturado pronto para evoluir com o time',
     ],
-    accent: 'violet',
+    accentHex: '#7C3AED',
   },
   {
     id: 'seo-dados',
@@ -217,7 +124,7 @@ export const SERVICES: ServiceItem[] = [
       'Google Tag Manager, GA4 e Pixel configurados na raiz',
       'Relatório inicial de indexação e velocidade',
     ],
-    accent: 'sun',
+    accentHex: '#FBBF24',
   },
 ]
 

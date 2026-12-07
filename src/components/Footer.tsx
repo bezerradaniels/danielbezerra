@@ -4,22 +4,22 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="bg-ink py-14 text-canvas">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <footer className="bg-canvas px-4 pt-4 pb-8 sm:px-6 sm:pb-10">
+      <div className="pill-header-shadow mx-auto max-w-6xl rounded-[32px] bg-ink px-6 py-12 text-surface sm:px-10">
         <div className="flex flex-col justify-between gap-10 border-b border-white/12 pb-10 md:flex-row md:items-end">
           <div className="max-w-md">
             <a
               href="#inicio"
-              className="inline-flex items-center gap-2.5 font-display text-[1.25rem] font-extrabold tracking-[-0.03em] text-canvas"
+              className="inline-flex items-center gap-2.5 font-display text-[1.25rem] font-extrabold tracking-[-0.03em] text-surface"
             >
               <span
                 aria-hidden="true"
-                className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-canvas text-ink"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full bg-surface text-ink"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                   <path d="M5 5h6.2c4.4 0 7.3 2.8 7.3 7s-2.9 7-7.3 7H5V5zm3.7 3.2v7.6h2.3c2.4 0 3.8-1.4 3.8-3.8S13.4 8.2 11 8.2H8.7z" />
                 </svg>
-                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-mint ring-2 ring-ink" />
+                <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-mint ring-2 ring-ink" />
               </span>
               <span>{SITE_CONTACT.name}</span>
             </a>

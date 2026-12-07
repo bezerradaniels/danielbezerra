@@ -47,7 +47,9 @@ export function ContactSection() {
   const buildWhatsappMessageUrl = () => {
     const text = [
       `Olá Daniel! Meu nome é ${values.name.trim()}.`,
-      values.business.trim() ? `Empresa/Segmento: ${values.business.trim()}.` : '',
+      values.business.trim()
+        ? `Empresa/Segmento: ${values.business.trim()}.`
+        : '',
       `Tipo de projeto: ${values.projectType}.`,
       `Contato: ${values.contact.trim()}.`,
       `Detalhes: ${values.message.trim()}`,
@@ -80,11 +82,11 @@ export function ContactSection() {
     <section
       id="contato"
       aria-labelledby="contato-heading"
-      className="border-t border-border bg-surface py-20 sm:py-28"
+      className="bg-canvas py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left column: context & direct channels */}
+          {/* Left column: context & floating channel pills */}
           <div className="lg:col-span-5">
             <h2 id="contato-heading" className="heading-section">
               Vamos planejar o seu novo site
@@ -95,19 +97,19 @@ export function ContactSection() {
               medida.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-border pt-8">
+            <div className="mt-8 space-y-3">
               <a
                 href={SITE_CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 text-ink transition-colors duration-150 hover:text-brand"
+                className="tactile-card group flex items-center gap-3.5 rounded-full p-2.5 pr-5 text-ink transition-transform duration-150 hover:-translate-y-0.5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-canvas text-mint ring-1 ring-border transition-colors duration-150 group-hover:bg-brand group-hover:text-canvas group-hover:ring-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-surface">
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="ui-sm text-muted">WhatsApp</p>
-                  <p className="body-copy tabular-nums font-semibold">
+                  <p className="ui-sm tabular-nums font-semibold text-ink">
                     {SITE_CONTACT.whatsappDisplay}
                   </p>
                 </div>
@@ -117,9 +119,9 @@ export function ContactSection() {
                 href={SITE_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 text-ink transition-colors duration-150 hover:text-brand"
+                className="tactile-card group flex items-center gap-3.5 rounded-full p-2.5 pr-5 text-ink transition-transform duration-150 hover:-translate-y-0.5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-canvas text-ink ring-1 ring-border transition-colors duration-150 group-hover:bg-brand group-hover:text-canvas group-hover:ring-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-coral text-surface">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -137,7 +139,7 @@ export function ContactSection() {
                 </span>
                 <div>
                   <p className="ui-sm text-muted">Instagram</p>
-                  <p className="body-copy font-semibold">
+                  <p className="ui-sm font-semibold text-ink">
                     {SITE_CONTACT.instagramHandle}
                   </p>
                 </div>
@@ -145,38 +147,42 @@ export function ContactSection() {
 
               <a
                 href={`mailto:${SITE_CONTACT.email}`}
-                className="group flex items-center gap-3.5 text-ink transition-colors duration-150 hover:text-brand"
+                className="tactile-card group flex items-center gap-3.5 rounded-full p-2.5 pr-5 text-ink transition-transform duration-150 hover:-translate-y-0.5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-canvas text-ink ring-1 ring-border transition-colors duration-150 group-hover:bg-brand group-hover:text-canvas group-hover:ring-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-surface">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="ui-sm text-muted">E-mail</p>
-                  <p className="body-copy font-semibold">{SITE_CONTACT.email}</p>
+                  <p className="ui-sm font-semibold text-ink">
+                    {SITE_CONTACT.email}
+                  </p>
                 </div>
               </a>
 
-              <div className="flex items-center gap-3.5 text-ink">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-canvas text-brand ring-1 ring-border">
+              <div className="tactile-card flex items-center gap-3.5 rounded-full p-2.5 pr-5 text-ink">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber text-ink">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="ui-sm text-muted">Base de atendimento</p>
-                  <p className="body-copy font-semibold">{SITE_CONTACT.region}</p>
+                  <p className="ui-sm font-semibold text-ink">
+                    {SITE_CONTACT.region}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right column: crisp form */}
-          <div className="rounded-3xl border border-border bg-canvas p-6 sm:p-8 lg:col-span-7">
+          {/* Right column: floating white tactile form card */}
+          <div className="tactile-card-lg rounded-[28px] p-6 sm:p-8 lg:col-span-7">
             {submitted ? (
               <div
                 role="status"
                 aria-live="polite"
                 className="space-y-5 py-6 text-left"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-mint/15 text-mint">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mint/15 text-mint">
                   <CheckCircle2 className="h-6 w-6" />
                 </span>
                 <div>
@@ -195,7 +201,7 @@ export function ContactSection() {
                     href={buildWhatsappMessageUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="body-copy inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-canvas transition-colors duration-150 hover:bg-brand-hover"
+                    className="body-copy inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-surface transition-colors duration-150 hover:bg-brand-hover"
                   >
                     <span>Enviar agora no WhatsApp</span>
                     <ArrowRight className="h-4 w-4" />
@@ -246,7 +252,7 @@ export function ContactSection() {
                         }))
                       }
                       aria-invalid={touched.name && Boolean(errors.name)}
-                      className="field-control body-copy mt-2 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-brand focus:bg-canvas focus:outline-none"
+                      className="field-control body-copy mt-2 w-full rounded-2xl border border-border bg-canvas px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-ink focus:bg-surface focus:outline-none"
                     />
                     {touched.name && errors.name && (
                       <p role="alert" className="ui-sm mt-1.5 text-red-600">
@@ -267,7 +273,7 @@ export function ContactSection() {
                       name="business"
                       type="text"
                       autoComplete="organization"
-                      placeholder="Ex.: Clínica, academia, SaaS"
+                      placeholder="Ex.: Clínica, academia, comércio"
                       value={values.business}
                       onBlur={() => markTouched('business')}
                       onChange={(event) =>
@@ -276,7 +282,7 @@ export function ContactSection() {
                           business: event.target.value,
                         }))
                       }
-                      className="body-copy mt-2 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-brand focus:bg-canvas focus:outline-none"
+                      className="body-copy mt-2 w-full rounded-2xl border border-border bg-canvas px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-ink focus:bg-surface focus:outline-none"
                     />
                   </div>
                 </div>
@@ -304,7 +310,7 @@ export function ContactSection() {
                         }))
                       }
                       aria-invalid={touched.contact && Boolean(errors.contact)}
-                      className="field-control body-copy mt-2 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-brand focus:bg-canvas focus:outline-none"
+                      className="field-control body-copy mt-2 w-full rounded-2xl border border-border bg-canvas px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-ink focus:bg-surface focus:outline-none"
                     />
                     {touched.contact && errors.contact && (
                       <p role="alert" className="ui-sm mt-1.5 text-red-600">
@@ -330,7 +336,7 @@ export function ContactSection() {
                           projectType: event.target.value,
                         }))
                       }
-                      className="body-copy mt-2 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-ink transition-colors duration-150 focus:border-brand focus:bg-canvas focus:outline-none"
+                      className="body-copy mt-2 w-full rounded-2xl border border-border bg-canvas px-4 py-3 text-ink transition-colors duration-150 focus:border-ink focus:bg-surface focus:outline-none"
                     >
                       <option value="Site institucional">
                         Site institucional
@@ -370,7 +376,7 @@ export function ContactSection() {
                       }))
                     }
                     aria-invalid={touched.message && Boolean(errors.message)}
-                    className="field-control body-copy mt-2 w-full resize-y rounded-2xl border border-border bg-surface px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-brand focus:bg-canvas focus:outline-none"
+                    className="field-control body-copy mt-2 w-full resize-y rounded-2xl border border-border bg-canvas px-4 py-3 text-ink placeholder:text-muted/65 transition-colors duration-150 focus:border-ink focus:bg-surface focus:outline-none"
                   />
                   {touched.message && errors.message && (
                     <p role="alert" className="ui-sm mt-1.5 text-red-600">
@@ -382,7 +388,7 @@ export function ContactSection() {
                 <div className="pt-1">
                   <button
                     type="submit"
-                    className="body-copy inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-canvas transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:w-auto"
+                    className="body-copy pill-header-shadow inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 font-semibold text-surface transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:w-auto"
                   >
                     <span>Enviar mensagem</span>
                     <ArrowRight className="h-4 w-4" />

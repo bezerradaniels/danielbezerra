@@ -41,7 +41,7 @@ export function PortfolioSection() {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="bg-surface py-20 sm:py-28"
+      className="bg-canvas py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -49,17 +49,17 @@ export function PortfolioSection() {
             <h2 id="portfolio-heading" className="heading-section">
               Projetos no ar em Bom Jesus da Lapa
             </h2>
-            <p className="body-copy mt-4 max-w-[58ch] text-muted">
+            <p className="body-copy mt-4 max-w-[56ch] text-muted">
               Explore sites reais entregues para empresas da cidade. Clique em
-              qualquer projeto para rolar a página inteira ou acessar o site
-              publicado.
+              qualquer projeto para rolar a página inteira ou abrir o site no
+              ar.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filtrar projetos por segmento"
-            className="inline-flex w-fit rounded-full border border-border bg-canvas p-1"
+            className="tactile-card inline-flex w-fit rounded-full p-1"
           >
             {FILTERS.map((item) => {
               const active = filter === item
@@ -70,8 +70,8 @@ export function PortfolioSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(item)}
-                  className={`ui-sm cursor-pointer rounded-full px-4 py-1.5 font-medium transition-[background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-brand ${
-                    active ? 'bg-ink text-canvas' : 'text-muted hover:text-ink'
+                  className={`ui-sm cursor-pointer rounded-full px-4 py-1.5 font-medium transition-[background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-ink ${
+                    active ? 'bg-ink text-surface' : 'text-muted hover:text-ink'
                   }`}
                 >
                   {item}
@@ -81,13 +81,13 @@ export function PortfolioSection() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-12 grid gap-7 lg:grid-cols-2">
           {filteredProjects.map((project, index) => {
             const isHeroFeature = filter === 'Todos' && index === 0
             return (
               <article
                 key={project.id}
-                className={`group overflow-hidden rounded-3xl border border-border bg-canvas ${
+                className={`tactile-card-lg group overflow-hidden rounded-[28px] ${
                   isHeroFeature
                     ? 'lg:col-span-2 lg:grid lg:grid-cols-12'
                     : 'flex flex-col'
@@ -95,14 +95,14 @@ export function PortfolioSection() {
               >
                 {/* Browser Frame Preview */}
                 <div
-                  className={`flex flex-col bg-surface-strong/65 p-4 pb-0 sm:p-6 sm:pb-0 ${
+                  className={`flex flex-col bg-surface-subtle/80 p-4 pb-0 sm:p-6 sm:pb-0 ${
                     isHeroFeature ? 'lg:col-span-7' : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between rounded-t-2xl border border-b-0 border-border bg-canvas px-4 py-2.5">
+                  <div className="flex items-center justify-between rounded-t-2xl border border-b-0 border-border bg-surface px-4 py-2.5">
                     <div className="flex items-center gap-1.5" aria-hidden="true">
                       <span className="h-2.5 w-2.5 rounded-full bg-coral" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-sun" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber" />
                       <span className="h-2.5 w-2.5 rounded-full bg-mint" />
                     </div>
                     <span className="ui-sm truncate font-mono text-muted">
@@ -112,7 +112,7 @@ export function PortfolioSection() {
                       type="button"
                       onClick={() => setSelectedProject(project)}
                       aria-label={`Ampliar página completa de ${project.name}`}
-                      className="ui-sm inline-flex cursor-pointer items-center gap-1 font-medium text-brand transition-colors duration-150 hover:text-brand-hover"
+                      className="ui-sm inline-flex cursor-pointer items-center gap-1 font-medium text-ink transition-colors duration-150 hover:text-muted"
                     >
                       <Expand className="h-3.5 w-3.5" />
                       <span className="hidden sm:inline">Tela cheia</span>
@@ -123,7 +123,7 @@ export function PortfolioSection() {
                     type="button"
                     onClick={() => setSelectedProject(project)}
                     aria-label={`Ver print completo do site ${project.name}`}
-                    className={`relative block w-full cursor-pointer overflow-hidden border-x border-border bg-ink text-left focus-visible:outline-2 focus-visible:outline-brand ${
+                    className={`relative block w-full cursor-pointer overflow-hidden border-x border-border bg-ink text-left focus-visible:outline-2 focus-visible:outline-ink ${
                       isHeroFeature ? 'aspect-[16/10]' : 'aspect-[4/3]'
                     }`}
                   >
@@ -168,7 +168,7 @@ export function PortfolioSection() {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="ui-sm inline-flex cursor-pointer items-center gap-2 font-semibold text-ink transition-colors duration-150 hover:text-brand"
+                      className="ui-sm inline-flex cursor-pointer items-center gap-2 font-semibold text-ink transition-colors duration-150 hover:text-muted"
                     >
                       <Expand className="h-4 w-4" />
                       <span>Ver página completa</span>
@@ -178,7 +178,7 @@ export function PortfolioSection() {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ui-sm inline-flex items-center gap-1.5 font-semibold text-brand transition-colors duration-150 hover:text-brand-hover"
+                      className="ui-sm inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-4 py-1.5 font-semibold text-ink transition-colors duration-150 hover:bg-ink hover:text-surface"
                     >
                       <span>Abrir site no ar</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -200,11 +200,11 @@ export function PortfolioSection() {
             setSelectedProject(null)
           }
         }}
-        className="portfolio-dialog m-auto max-h-[90dvh] w-[min(94vw,980px)] overflow-hidden rounded-3xl border border-border bg-canvas p-0 text-ink shadow-2xl"
+        className="portfolio-dialog m-auto max-h-[90dvh] w-[min(94vw,980px)] overflow-hidden rounded-[28px] border border-border bg-surface p-0 text-ink shadow-2xl"
       >
         {selectedProject && (
           <div className="flex max-h-[90dvh] flex-col">
-            <div className="flex items-center justify-between gap-4 border-b border-border bg-surface px-5 py-4 sm:px-6">
+            <div className="flex items-center justify-between gap-4 border-b border-border bg-canvas px-5 py-4 sm:px-6">
               <div>
                 <p className="ui-sm font-medium text-muted">
                   {selectedProject.category}, {selectedProject.location}
@@ -219,7 +219,7 @@ export function PortfolioSection() {
                   href={selectedProject.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ui-sm inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 font-semibold text-canvas transition-colors duration-150 hover:bg-brand-hover"
+                  className="ui-sm inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 font-semibold text-surface transition-colors duration-150 hover:bg-brand-hover"
                 >
                   <span>Visitar site</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -228,14 +228,14 @@ export function PortfolioSection() {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Fechar visualização"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-canvas text-ink transition-colors duration-150 hover:bg-surface-strong"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-ink transition-colors duration-150 hover:bg-surface-subtle"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
-            <div className="overflow-y-auto bg-surface-strong/60 p-4 sm:p-6">
+            <div className="overflow-y-auto bg-canvas p-4 sm:p-6">
               <img
                 src={selectedProject.screenshot}
                 alt={`Página completa do site ${selectedProject.name}`}

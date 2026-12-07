@@ -5,7 +5,7 @@ export function ClientsSection() {
     <section
       id="clientes"
       aria-labelledby="clientes-heading"
-      className="border-y border-border bg-surface/65 py-16 sm:py-20"
+      className="bg-canvas py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -18,11 +18,11 @@ export function ClientsSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-canvas sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
           {CLIENTS.map((client) => (
             <div
               key={client.name}
-              className="group flex flex-col items-center justify-center gap-3 px-6 py-8 text-center transition-colors duration-200 hover:bg-surface/60"
+              className="tactile-card group flex flex-col items-center justify-center gap-3.5 rounded-3xl px-5 py-7 text-center transition-transform duration-200 hover:-translate-y-0.5"
             >
               {client.darkBadge ? (
                 <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-ink p-1.5 transition-transform duration-200 group-hover:scale-105">
@@ -39,7 +39,7 @@ export function ClientsSection() {
                     src={client.logo}
                     alt={client.name}
                     loading="lazy"
-                    className="max-h-14 w-auto max-w-[148px] object-contain transition-transform duration-200 group-hover:scale-105"
+                    className="max-h-14 w-auto max-w-[144px] object-contain transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>
               )}
