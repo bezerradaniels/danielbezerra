@@ -16,12 +16,11 @@ export interface ServiceItem {
 export interface PortfolioProject {
   id: string
   name: string
-  category: 'Academia' | 'Clínicas'
-  location: string
+  meta: string
+  domain: string
   url: string
   screenshot: string
   summary: string
-  highlights: string[]
 }
 
 export const SITE_CONTACT = {
@@ -132,46 +131,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'hazak-fit',
     name: 'Hazak Fit',
-    category: 'Academia',
-    location: 'Bom Jesus da Lapa, BA',
+    meta: 'Academia · Site institucional · Planos e matrícula',
+    domain: 'hazakfit.com.br',
     url: 'https://hazakfit.com.br/',
     screenshot: '/images/portfolio/hazak-fit.webp',
     summary:
-      'Site completo para academia no centro da cidade, destacando modalidades, galeria da estrutura, localização no mapa, horários e planos sem taxa de matrícula.',
-    highlights: [
-      'Grade interativa de modalidades e aulas coletivas',
-      'Comparativo claro de planos focado em matrícula rápida',
-      'Botões de WhatsApp rastreados em toda a jornada',
-    ],
+      'Visual escuro e energético, com modalidades, estrutura e matrícula a um toque no celular.',
   },
   {
     id: 'sim-medicina',
-    name: 'SIM Serviço Integral de Medicina',
-    category: 'Clínicas',
-    location: 'Bom Jesus da Lapa, BA',
+    name: 'Clínica SIM',
+    meta: 'Clínica médica · Site institucional · Agendamento via WhatsApp',
+    domain: 'simbjl.com.br',
     url: 'https://simbjl.com.br/',
     screenshot: '/images/portfolio/sim.webp',
     summary:
-      'Portal institucional para clínica com mais de 23 especialidades médicas, destacando laboratório próprio, raio-X, acessibilidade e agendamento direto pelo WhatsApp.',
-    highlights: [
-      'Arquitetura clara para localizar especialidades em segundos',
-      'Apresentação visual da estrutura física e diferenciais',
-      'Otimização para buscas médicas locais em Bom Jesus da Lapa',
-    ],
+      'Mais de 23 especialidades organizadas com clareza e agendamento direto pelo WhatsApp.',
   },
   {
     id: 'dra-ane-elise',
     name: 'Dra. Ane Elise',
-    category: 'Clínicas',
-    location: 'Bom Jesus da Lapa, BA',
+    meta: 'Odontologia · Site pessoal · Captação de avaliações',
+    domain: 'draaneelise.com.br',
     url: 'https://draaneelise.com.br/',
     screenshot: '/images/portfolio/dra-ane-elise.webp',
     summary:
-      'Site focado em estética e saúde bucal com linguagem acolhedora, vitrine de procedimentos, galeria de antes e depois, depoimentos e perguntas frequentes.',
-    highlights: [
-      'Identidade visual digital leve e sofisticada para odontologia',
-      'Provas sociais reais e seção de dúvidas para quebrar objeções',
-      'Formulário rápido de agendamento conectado ao WhatsApp',
-    ],
+      'Visual acolhedor que apresenta a doutora, procedimentos e converte visitas em avaliações.',
   },
 ]
