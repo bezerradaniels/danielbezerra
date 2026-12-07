@@ -214,7 +214,7 @@ body {
 }
 
 .section-hero-fade {
-  background: linear-gradient(to bottom, #f6f6f8 0%, #f6f6f8 84%, #ffffff 100%);
+  background: linear-gradient(to bottom, #f6f6f8 0%, #f6f6f8 86%, #f8f6f2 100%);
 }
 
 .section-band-cool {
@@ -230,8 +230,7 @@ body {
 .section-band-warm {
   background: linear-gradient(
     to bottom,
-    #ffffff 0%,
-    #f8f6f2 10%,
+    #f8f6f2 0%,
     #f8f6f2 90%,
     #ffffff 100%
   );

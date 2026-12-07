@@ -54,9 +54,9 @@ export function HeroResponsiveShowcase() {
       />
 
       {/* Main visual stage with stable height to avoid any layout jump */}
-      <div className="relative flex min-h-[410px] flex-col justify-between sm:min-h-[450px]">
+      <div className="relative flex min-h-[360px] flex-col justify-between sm:min-h-[395px]">
         {/* Top/Center showcase area */}
-        <div className="relative flex flex-1 items-center justify-center py-4">
+        <div className="relative flex flex-1 items-center justify-center py-2">
           {showCode ? (
             /* PHASE 1: Clean tactile code window compiling into site */
             <div

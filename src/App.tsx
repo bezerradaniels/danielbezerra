@@ -1,4 +1,3 @@
-import { ClientsSection } from './components/ClientsSection'
 import { ContactSection } from './components/ContactSection'
 import { DifferentialsSection } from './components/DifferentialsSection'
 import { Footer } from './components/Footer'
@@ -13,7 +12,6 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <ClientsSection />
         <ServicesSection />
         <PortfolioSection />
         <DifferentialsSection />
