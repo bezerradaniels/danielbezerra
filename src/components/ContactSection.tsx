@@ -82,7 +82,7 @@ export function ContactSection() {
     <section
       id="contato"
       aria-labelledby="contato-heading"
-      className="bg-canvas py-20 sm:py-26"
+      className="border-t border-border bg-surface py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">

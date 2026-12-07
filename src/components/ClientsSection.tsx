@@ -5,7 +5,7 @@ export function ClientsSection() {
     <section
       id="clientes"
       aria-labelledby="clientes-heading"
-      className="bg-canvas py-16 sm:py-22"
+      className="border-y border-border bg-surface py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -22,7 +22,7 @@ export function ClientsSection() {
           {CLIENTS.map((client) => (
             <div
               key={client.name}
-              className="tactile-card group flex flex-col items-center justify-center gap-3.5 rounded-3xl px-5 py-7 text-center transition-transform duration-200 hover:-translate-y-0.5"
+              className="group flex flex-col items-center justify-center gap-3.5 rounded-3xl border border-border bg-canvas/75 px-5 py-7 text-center transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-canvas"
             >
               {client.darkBadge ? (
                 <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-ink p-1.5 transition-transform duration-200 group-hover:scale-105">

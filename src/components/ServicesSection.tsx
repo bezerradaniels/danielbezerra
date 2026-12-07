@@ -8,7 +8,7 @@ export function ServicesSection() {
     <section
       id="servicos"
       aria-labelledby="servicos-heading"
-      className="bg-canvas py-20 sm:py-26"
+      className="bg-band-cool py-20 sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
