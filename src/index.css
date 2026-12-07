@@ -1,1 +1,150 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Onest", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f5f7fb;
+  --color-surface-strong: #edf1f8;
+  --color-border: #e3e7f0;
+  --color-ink: #111318;
+  --color-muted: #4b5263;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-mint: #22c55e;
+  --color-sun: #facc15;
+  --color-violet: #7c3aed;
+  --color-coral: #f472b6;
+}
+
+:root {
+  --text-heading: clamp(1.875rem, 3.2vw, 2.625rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.body-copy {
+  font-size: var(--text-body);
+  line-height: 1.58;
+}
+
+.ui-sm {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native modal dialog polish */
+dialog.portfolio-dialog::backdrop {
+  background-color: rgba(17, 19, 24, 0.56);
+  backdrop-filter: blur(6px);
+}
+
+dialog.portfolio-dialog {
+  overscroll-behavior: contain;
+}
+
+/* Subtle creator canvas dot grid for the hero stage backdrop */
+.creator-dot-grid {
+  background-image: radial-gradient(#d5dce8 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Hero builder choreography keyframes */
+@keyframes codeLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blockPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cursorTravel {
+  0% {
+    transform: translate(6px, 6px);
+  }
+  50% {
+    transform: translate(68px, 24px);
+  }
+  100% {
+    transform: translate(34px, 72px);
+  }
+}
+
+.animate-code-line {
+  animation: codeLineIn 260ms var(--ease-out-expo) both;
+}
+
+.animate-block-in {
+  animation: blockPopIn 320ms var(--ease-out-expo) both;
+}
+
+.animate-cursor-travel {
+  animation: cursorTravel 1800ms var(--ease-out-expo) infinite alternate;
+}
+
+/* Progressive form validation feedback only after user interaction */
+.field-control:user-invalid {
+  border-color: #dc2626;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-code-line,
+  .animate-block-in,
+  .animate-cursor-travel {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
